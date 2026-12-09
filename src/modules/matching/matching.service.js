@@ -252,10 +252,10 @@ class MatchingService {
 
       if (!matchDecision) {
         // Calculate score if creating new decision
-        const result = this.calculateMatchScore(
-          lostReport.type === 'LOST' ? lostReport : foundReport,
-          lostReport.type === 'FOUND' ? lostReport : foundReport
-        );
+        // Determine which report is LOST and which is FOUND
+        const lostReportForScore = lostReport.type === 'LOST' ? lostReport : foundReport;
+        const foundReportForScore = lostReport.type === 'LOST' ? foundReport : lostReport;
+        const result = this.calculateMatchScore(lostReportForScore, foundReportForScore);
 
         matchDecision = new MatchDecision({
           lostReportId: id1,
